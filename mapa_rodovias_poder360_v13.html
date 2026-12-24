@@ -672,7 +672,7 @@
     <div class="toolbar"><div class="tabs" role="tablist" aria-label="visualização"><button id="mapTab" role="tab" aria-selected="true" aria-controls="mapView">mapa</button><button id="rankTab" role="tab" aria-selected="false" aria-controls="rankView">ranking</button></div><div class="tools" id="mapTools"><button class="tool" id="fitMap" title="enquadrar seleção" aria-label="enquadrar seleção"><span class="tool-icon">⌖ </span><span class="tool-label">enquadrar</span></button><button class="tool" id="resetFilters" title="limpar filtros">limpar</button></div><div class="tools" id="rankTools" hidden><button class="tool" id="exportCsv">↓ CSV</button></div></div>
     <div class="view" id="mapView" role="tabpanel" aria-label="mapa">
       <div class="map-stage"><div id="map" aria-label="mapa das rodovias"></div><div class="map-mode" id="mapMode">pontos: ocorrências por trecho de 10 km</div><div class="empty" id="mapEmpty"><strong>sem registros mapeados neste recorte</strong>isso não significa ausência de acidentes.</div></div>
-      <div class="legend"><div class="legend-head"><strong id="legendHeading">acidentes fatais por trecho de 10 km</strong><span id="legendMean">média dos trechos mapeados: —</span></div><div class="legend-bar" aria-hidden="true"><div class="legend-mid"></div></div><div class="legend-labels"><span>0 (−100%)</span><span>média</span><span id="legendMax">+300% ou mais</span></div><div class="legend-note" id="legendNote">azul: até a média · laranja: acima · cinza: malha federal; sem ponto não significa zero acidentes</div></div>
+      <div class="legend"><div class="legend-head"><strong id="legendHeading">acidentes fatais por trecho de 10 km</strong><span id="legendMean">média dos trechos mapeados: —</span></div><div class="legend-bar" aria-hidden="true"><div class="legend-mid"></div></div><div class="legend-labels"><span>abaixo da média</span><span>média</span><span id="legendMax">acima da média</span></div><div class="legend-note" id="legendNote">cinza: malha federal; sem ponto não significa zero acidentes</div></div>
     </div>
     <div class="view ranking" id="rankView" role="tabpanel" aria-label="ranking" hidden><div class="rank-heading"><span>trechos de 10 km · toque para localizar</span><div><span id="rankIndicator">acidentes fatais</span><small id="rankPeriod" class="rank-period">dez.2023–nov.2026</small></div><span>vs. média</span></div><div id="rankList" class="rank-list"></div><div class="paging"><button class="tool" id="prevPage">‹ anterior</button><span id="pageInfo"></span><button class="tool" id="nextPage">próxima ›</button></div></div>
   </section>
@@ -755,8 +755,8 @@ function redrawMap(){
  p.bindTooltip(esc(name(r))+'<br>'+num.format(v)+' '+metric(),{direction:'top',opacity:.97});p.on('click',()=>showPoint(r));p.addTo(points)}
  $('mapMode').textContent=!selectedRows.length?'malha federal: sem dados mapeados':'pontos: ocorrências por trecho de 10 km';
  $('legendHeading').textContent=metric()+' por trecho de 10 km';
- $('legendMean').textContent='média dos trechos mapeados: '+dec.format(avg());$('legendMax').textContent='≥ '+dec.format(4*avg())+' (+300%)';
- $('legendNote').textContent=!selectedRows.length&&state.br?'linha cinza em destaque: BR selecionada, sem dados mapeados':'azul: até a média · laranja: acima · cinza: malha federal; sem ponto não significa zero acidentes';
+ $('legendMean').textContent='média dos trechos mapeados: '+dec.format(avg());$('legendMax').textContent='acima da média';
+ $('legendNote').textContent=!selectedRows.length&&state.br?'linha cinza em destaque: BR selecionada, sem dados mapeados':'cinza: malha federal; sem ponto não significa zero acidentes';
  $('mapEmpty').style.display=selectedRows.length?'none':'block';
 }
 function scopeLabel(){let arr=[];if(state.br)arr.push(brName(state.br));if(state.uf)arr.push(UF[state.uf]||state.uf);return arr.length?arr.join(' · '):'Brasil'}
